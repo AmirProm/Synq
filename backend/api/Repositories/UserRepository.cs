@@ -37,11 +37,10 @@ public class UserRepository : IUserRepository
             .FirstOrDefaultAsync(cancellationToken);
 
     public async Task<string?> GetKnownAsByUserNameAsync(string userName, CancellationToken cancellationToken) =>
-await _collection.AsQueryable<AppUser>()
+await _collection.AsQueryable <AppUser> ()
     .Where(appUser => appUser.NormalizedUserName == userName.ToUpper().Trim())
     .Select(appUser => appUser.KnownAs)
     .FirstOrDefaultAsync(cancellationToken);
-
 
     public async Task<UpdateResult> UpdateByIdAsync(string userId, UserUpdateDto userInput, CancellationToken cancellationToken)
     {

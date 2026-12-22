@@ -135,7 +135,7 @@ export class DashboardComponent {
       const isSearch = this.isSearchModeSig();
       if (isSearch) return;
 
-      const fixed = { ...params, pageSize: 6 };
+      const fixed = { ...params, pageSize: 4 };
       this.memberService.getAllMembers(fixed).subscribe({
         next: (res: PaginatedResult<Member[]>) => {
           this.membersSig.set(res.body ?? []);

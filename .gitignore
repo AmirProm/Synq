@@ -508,3 +508,5 @@ client/typings
 # System files
 client/.DS_Store
 client/Thumbs.db
+
+/backend/api/wwwroot/storage/photos/

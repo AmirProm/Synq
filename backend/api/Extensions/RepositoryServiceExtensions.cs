@@ -6,7 +6,7 @@ namespace api.Extensions;
 
 public static class RepositoryServiceExtensions
 {
-    public static object AddRepositoryService(this IServiceCollection services)
+    public static IServiceCollection AddRepositoryService(this IServiceCollection services)
     {
         services.AddScoped<IAccountRepository, AccountRepository>(); // Dependency Injection
         services.AddScoped<IMemberRepository, MemberRepository>();
@@ -16,9 +16,8 @@ public static class RepositoryServiceExtensions
         services.AddScoped<IPhotoModifySaveService, PhotoModifySaveService>();
         services.AddScoped<IPhotoService, PhotoService>();
         services.AddScoped<IPostRepository, PostRepository>();
-         services.AddScoped<IFollowRepository, FollowRepository>();
+        services.AddScoped<IFollowRepository, FollowRepository>();
         services.AddScoped<IAdminRepository, AdminRepository>();
-
 
         return services;
     }
